@@ -1,0 +1,19 @@
+{
+  "name": "longevity-list",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A catalogue of practical products for sleep, training and everyday health, written in Gleam.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs dist",
+    "build:docs": "node scripts/build.mjs docs",
+    "test": "gleam test",
+    "check": "node checks/sanity.mjs dist",
+    "preview": "node checks/serve.mjs dist"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1"
+  }
+}
