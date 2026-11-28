@@ -4,14 +4,14 @@
 //   node checks/serve.mjs [dist|docs] [port]
 //
 // The site is served twice: at / as on a custom domain, and at
-// /longevity-list/ as on a default GitHub Pages project address.
+// /longevity-list-gleam/ as on a default GitHub Pages project address.
 
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const subpath = "/longevity-list/";
+export const subpath = "/longevity-list-gleam/";
 
 const types = {
   ".html": "text/html; charset=utf-8",

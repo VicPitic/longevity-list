@@ -66,3 +66,10 @@ pub fn description(product: Product) -> String {
       }
   }
 }
+
+/// Cents as a plain decimal number of dollars, such as `538.99`.
+pub fn decimal(amount: Int) -> String {
+  int.to_string(amount / 100)
+  <> "."
+  <> string.pad_start(int.to_string(amount % 100), to: 2, with: "0")
+}

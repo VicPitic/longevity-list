@@ -525,7 +525,7 @@ fn expert_sources(product: Product) -> Element(Msg) {
 fn shortlist_dialog(model: Model) -> Element(Msg) {
   let selected = shortlist.products(model.saved, products.all)
   let summary = shortlist.summarise(selected)
-  let spent = int.min(summary.total, shortlist.budget) / 100
+  let spent = int.min(summary.total, shortlist.budget)
 
   html.dialog(
     [
@@ -565,7 +565,7 @@ fn shortlist_dialog(model: Model) -> Element(Msg) {
           html.progress(
             [
               attribute.max(int.to_string(shortlist.budget / 100)),
-              attribute.value(int.to_string(spent)),
+              attribute.value(money.decimal(spent)),
               attribute.aria_label(
                 "Estimated spending against "
                 <> money.format(shortlist.budget)

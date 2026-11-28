@@ -224,7 +224,7 @@ const checks = {
       await page.locator("#budget-message").textContent(),
       "$1,662.01 left in your $2,000 budget. Excludes items requiring a quote. See product details for renewal or replacement costs.",
     );
-    assert.equal(await shortlist.locator("progress").evaluate((bar) => bar.value), 337);
+    assert.equal(await shortlist.locator("progress").evaluate((bar) => bar.value), 337.99);
 
     await click(shortlist.locator('[data-save="whoop"]'));
     assert.equal(await shortlist.locator(".saved-item").count(), 3);
