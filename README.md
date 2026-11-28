@@ -13,7 +13,7 @@ npm ci
 npm run build
 ```
 
-This writes the complete static site to `dist/`: `index.html`, `app.js`, `social-card.jpg`, and the `images/`, `portraits/` and `fonts/` folders. There is no server component. Every address in the page is relative, so the same output works at the root of a domain and under a project path such as `https://vicpitic.github.io/longevity-list-gleam/`.
+This writes the complete static site to `dist/`: `index.html`, `app.js`, `social-card.jpg`, and the `images/`, `portraits/` and `fonts/` folders. There is no server component. Every address in the page is relative, so the same output works at the root of a domain and under a project path such as `https://vicpitic.github.io/longevity-list/`.
 
 Two environment variables adjust the build:
 
@@ -22,7 +22,7 @@ Two environment variables adjust the build:
 | `LONGEVITY_LIST_URL` | Public address used in the canonical link and the social preview tags | `https://longevity.vic.ceo/` |
 | `LONGEVITY_LIST_CNAME` | Writes a `CNAME` file so GitHub Pages serves the site on that domain | not written |
 
-To look at the result, run `npm run preview` and open <http://127.0.0.1:8000/>. The preview also serves the site under `/longevity-list-gleam/`.
+To look at the result, run `npm run preview` and open <http://127.0.0.1:8000/>. The preview also serves the site under `/longevity-list/`.
 
 ## Publish on GitHub Pages
 
@@ -32,7 +32,7 @@ Pick one of these. Both publish plain files from a branch.
 
 **From the root of a branch.** Run `npm run build` and commit the contents of `dist/` at the root of the publishing branch.
 
-For the custom domain, build with `LONGEVITY_LIST_CNAME=longevity.vic.ceo`. For the default project address, build with `LONGEVITY_LIST_URL=https://vicpitic.github.io/longevity-list-gleam/` so the social preview points at the right place.
+For the custom domain, build with `LONGEVITY_LIST_CNAME=longevity.vic.ceo`. For the default project address, build with `LONGEVITY_LIST_URL=https://vicpitic.github.io/longevity-list/` so the social preview points at the right place.
 
 ## Check
 

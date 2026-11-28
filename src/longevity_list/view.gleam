@@ -28,7 +28,7 @@ import lustre/element/keyed
 import lustre/element/svg
 import lustre/event
 
-const repository = "https://github.com/VicPitic/longevity-list-gleam"
+const repository = "https://github.com/VicPitic/longevity-list"
 
 /// How many product photos load straight away instead of lazily.
 const eager_photos = 5

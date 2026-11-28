@@ -81,7 +81,7 @@ const checks = {
     const mark = page.locator(".masthead .mark");
     assert.equal(await mark.locator("use").getAttribute("href"), "#i-mark");
     assert.equal(await mark.evaluate((element) => getComputedStyle(element).color), "rgb(56, 86, 68)");
-    assert.equal(await page.locator(".github-mark").getAttribute("href"), "https://github.com/VicPitic/longevity-list-gleam");
+    assert.equal(await page.locator(".github-mark").getAttribute("href"), "https://github.com/VicPitic/longevity-list");
     assert.equal(await page.locator(".photo-credits li").count(), 5);
   },
 
