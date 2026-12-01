@@ -666,6 +666,11 @@ fn footer() -> Element(Msg) {
             "Matthew Walker by Remdreamer",
             Ok(by_sa),
           ),
+          html.li([], [
+            html.a([attribute.href("https://x.com/pondorasti")], [
+              text("Alexandru’s profile photo on X"),
+            ]),
+          ]),
         ]),
       ]),
     ]),

@@ -36,8 +36,8 @@ const choose = async (locator, value) => (await locator.selectOption(value), set
 const press = async (page, key) => (await page.keyboard.press(key), settled(page));
 
 const checks = {
-  async "loads all 48 products in four priority sections"({ page, problems }) {
-    assert.equal(await page.locator(".card").count(), 48);
+  async "loads all 57 products in four priority sections"({ page, problems }) {
+    assert.equal(await page.locator(".card").count(), 57);
     assert.deepEqual(await page.locator(".shelf-title").allTextContents(), [
       "Starter picks",
       "Wearables and apps",
@@ -46,9 +46,9 @@ const checks = {
     ]);
     assert.deepEqual(
       await page.locator(".shelf").evaluateAll((shelves) => shelves.map((shelf) => shelf.querySelectorAll(".card").length)),
-      [12, 11, 9, 16],
+      [12, 12, 9, 24],
     );
-    assert.equal(await page.locator("#results").textContent(), "48 products");
+    assert.equal(await page.locator("#results").textContent(), "57 products");
     assert.equal(await page.locator("#saved-count").textContent(), "0");
     assert.deepEqual(problems, []);
   },
@@ -56,8 +56,8 @@ const checks = {
   async "serves every product photo and portrait"({ page }) {
     const sources = await page.locator(".card img").evaluateAll((images) => images.map((image) => image.src));
     const photos = sources.filter((source) => source.includes("/images/"));
-    assert.equal(new Set(photos).size, 48);
-    assert.equal(new Set(sources.filter((source) => source.includes("/portraits/"))).size, 5);
+    assert.equal(new Set(photos).size, 57);
+    assert.equal(new Set(sources.filter((source) => source.includes("/portraits/"))).size, 6);
     for (const source of new Set(sources)) {
       const response = await page.request.get(source);
       assert.equal(response.status(), 200, source);
@@ -82,7 +82,7 @@ const checks = {
     assert.equal(await mark.locator("use").getAttribute("href"), "#i-mark");
     assert.equal(await mark.evaluate((element) => getComputedStyle(element).color), "rgb(56, 86, 68)");
     assert.equal(await page.locator(".github-mark").getAttribute("href"), "https://github.com/VicPitic/longevity-list");
-    assert.equal(await page.locator(".photo-credits li").count(), 5);
+    assert.equal(await page.locator(".photo-credits li").count(), 6);
   },
 
   async "filters by category with Orion first in Sleep"({ page }) {
@@ -93,7 +93,7 @@ const checks = {
     assert.equal(sleep[0], "Orion Sleep System");
     // Products filed elsewhere but also listed under Sleep come last.
     assert.ok(sleep.includes("Oura Ring 5") && sleep.indexOf("Oura Ring 5") > sleep.indexOf("Manta Sleep Mask"));
-    assert.equal(sleep.length, 13);
+    assert.equal(sleep.length, 16);
     assert.deepEqual(await page.locator(".shelf-title").allTextContents(), ["Sleep"]);
     assert.equal(query(page).get("category"), "Sleep");
     assert.equal(await page.locator("#sort option").first().textContent(), "By relevance");
@@ -103,7 +103,7 @@ const checks = {
     assert.equal(await page.locator(".card").count(), 4);
     await click(page.locator('.category-tag[data-category="All"]'));
     assert.equal(query(page).has("category"), false);
-    assert.equal(await page.locator(".card").count(), 48);
+    assert.equal(await page.locator(".card").count(), 57);
   },
 
   async "searches, shows the empty state and clears filters"({ page }) {
@@ -114,11 +114,24 @@ const checks = {
     assert.equal(await page.locator(".card").count(), 0);
     assert.ok(await page.locator("#empty").isVisible());
     await click(page.locator("#reset"));
-    assert.equal(await page.locator(".card").count(), 48);
+    assert.equal(await page.locator(".card").count(), 57);
     assert.equal(await page.locator("#search").inputValue(), "");
     assert.ok(await page.locator("#empty").isHidden());
     assert.equal(await page.evaluate(() => document.activeElement.id), "search");
     assert.equal(new URL(page.url()).search, "");
+  },
+
+  async "shows all nine Pondorasti picks with sourced portrait badges"({ page }) {
+    await fill(page.locator("#search"), "pondorasti");
+    assert.equal(await page.locator(".card").count(), 9);
+    const portraits = page.locator('.card img[src="portraits/pondorasti.webp"]');
+    assert.equal(await portraits.count(), 9);
+    const aranet = page.locator('[data-product="aranet4"]');
+    const app = page.locator('[data-product="gentler-streak"]');
+    assert.equal(await aranet.locator('.card-portrait').getAttribute('aria-label'), 'Used by Alexandru (@pondorasti)');
+    assert.equal(await app.locator('.card-portrait').getAttribute('aria-label'), 'Suggested by Alexandru (@pondorasti)');
+    await click(aranet.locator('.card-open'));
+    assert.equal(await page.locator("#detail .brain-sources a").getAttribute("href"), "https://x.com/pondorasti/status/2127491212643107234");
   },
 
   async "sorts by price with quote-only products last"({ page }) {
@@ -128,7 +141,7 @@ const checks = {
     assert.equal(listed.at(-1), "Get quote");
     assert.equal(listed.at(-2), "$2,395");
     assert.equal(await page.locator(".shelf-title").count(), 0);
-    assert.equal(await page.locator("h2.card-title").count(), 48);
+    assert.equal(await page.locator("h2.card-title").count(), 57);
     assert.equal(query(page).get("sort"), "low");
     await choose(page.locator("#sort"), "high");
     listed = await prices(page);
@@ -255,7 +268,7 @@ const checks = {
     await page.goto(base);
     await settled(page);
     assert.equal(await page.locator("#saved-count").textContent(), "0");
-    assert.equal(await page.locator(".card").count(), 48);
+    assert.equal(await page.locator(".card").count(), 57);
   },
 
   async "opens links from the previous site and follows history"({ page, base }) {
@@ -274,7 +287,7 @@ const checks = {
 
     await page.goto(base + "?category=Nope&sort=sideways");
     await settled(page);
-    assert.equal(await page.locator(".card").count(), 48);
+    assert.equal(await page.locator(".card").count(), 57);
     assert.equal(await page.locator("#sort").inputValue(), "recommended");
 
     await page.evaluate(() => {
@@ -316,7 +329,7 @@ async function withoutScripts({ browser, base, options }) {
   const context = await browser.newContext({ ...options, javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(base);
-  assert.equal(await page.locator(".card").count(), 48);
+  assert.equal(await page.locator(".card").count(), 57);
   assert.equal(await page.locator(".shelf-title").count(), 4);
   assert.match(await page.locator("noscript").textContent(), /Enable JavaScript/);
   await context.close();

@@ -257,6 +257,7 @@ pub fn portrait(name: String) -> Result(String, Nil) {
     "David Goggins" -> Ok("portraits/david.webp")
     "Peter Attia" -> Ok("portraits/attia.webp")
     "Matthew Walker" -> Ok("portraits/walker.webp")
+    "Alexandru (@pondorasti)" -> Ok("portraits/pondorasti.webp")
     _ -> Error(Nil)
   }
 }

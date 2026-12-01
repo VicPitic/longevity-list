@@ -16,9 +16,9 @@ fn ids(filter) -> List(String) {
   browse.matching(products.all, filter) |> list.map(fn(product) { product.id })
 }
 
-pub fn catalogue_has_48_unique_products_test() {
+pub fn catalogue_has_57_unique_products_test() {
   let all = list.map(products.all, fn(product) { product.id })
-  assert list.length(all) == 48
+  assert list.length(all) == 57
   assert list.unique(all) == all
 }
 
@@ -28,7 +28,7 @@ pub fn every_product_cites_evidence_test() {
 
 pub fn sleep_leads_with_orion_then_its_own_products_test() {
   let sleep = ids(Filter(showing: Only(Sleep), query: "", sort: Recommended))
-  assert list.length(sleep) == 13
+  assert list.length(sleep) == 16
   assert list.take(sleep, 5) == ["orion", "mask", "macks", "curtain", "fan"]
 }
 
