@@ -46,7 +46,7 @@ const checks = {
     ]);
     assert.deepEqual(
       await page.locator(".shelf").evaluateAll((shelves) => shelves.map((shelf) => shelf.querySelectorAll(".card").length)),
-      [12, 12, 9, 24],
+      [16, 12, 13, 16],
     );
     assert.equal(await page.locator("#results").textContent(), "57 products");
     assert.equal(await page.locator("#saved-count").textContent(), "0");
@@ -126,6 +126,12 @@ const checks = {
     assert.equal(await page.locator(".card").count(), 9);
     const portraits = page.locator('.card img[src="portraits/pondorasti.webp"]');
     assert.equal(await portraits.count(), 9);
+    assert.deepEqual(
+      await page.locator(".shelf").evaluateAll((shelves) =>
+        shelves.map((shelf) => [shelf.querySelector(".shelf-title").textContent, shelf.querySelectorAll(".card").length])
+      ),
+      [["Starter picks", 4], ["Wearables and apps", 1], ["Buy when the need is clear", 4]],
+    );
     const aranet = page.locator('[data-product="aranet4"]');
     const app = page.locator('[data-product="gentler-streak"]');
     assert.equal(await aranet.locator('.card-portrait').getAttribute('aria-label'), 'Used by Alexandru (@pondorasti)');

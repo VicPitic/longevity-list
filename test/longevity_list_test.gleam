@@ -29,7 +29,8 @@ pub fn every_product_cites_evidence_test() {
 pub fn sleep_leads_with_orion_then_its_own_products_test() {
   let sleep = ids(Filter(showing: Only(Sleep), query: "", sort: Recommended))
   assert list.length(sleep) == 16
-  assert list.take(sleep, 5) == ["orion", "mask", "macks", "curtain", "fan"]
+  assert list.take(sleep, 5)
+    == ["orion", "mask", "gritin-mask", "macks", "3m-earplugs"]
 }
 
 pub fn search_matches_every_word_in_any_field_test() {
